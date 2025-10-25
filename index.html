@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DPS Time-to-Kill Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ccccff; /* Periwinkle Blue */
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      color: #3b3b8f;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    }
+    .calc-container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      width: 320px;
+      text-align: center;
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #aaa;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      background-color: #6b5b95;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background-color: #5a4a85;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="calc-container">
+    <h1>DPS Time-to-Kill</h1>
+    <p>Enter your stats below:</p>
+    <input type="number" id="enemyHp" placeholder="Enemy HP" />
+    <input type="number" id="yourDps" placeholder="Your DPS" />
+    <button onclick="calculateTTK()">Calculate</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calculateTTK() {
+      const hp = parseFloat(document.getElementById('enemyHp').value);
+      const dps = parseFloat(document.getElementById('yourDps').value);
+      const resultDiv = document.getElementById('result');
+
+      if (isNaN(hp) || isNaN(dps) || hp <= 0 || dps <= 0) {
+        resultDiv.textContent = 'Please enter valid positive numbers.';
+        return;
+      }
+
+      const time = hp / dps;
+      resultDiv.textContent = `⏱️ Time to Kill: ${time.toFixed(2)} seconds`;
+    }
+  </script>
+</body>
+</html>
